@@ -1,0 +1,67 @@
+name: Bug report
+description: Report a problem with the Skill instructions, templates, docs, or optional scripts.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Please do not include secrets, private source code, or vulnerability details in public issues. See SECURITY.md for security reports.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the observed behaviour and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the prompt or exact CLI command, minimal files, and relevant output. Avoid pasting private code.
+      placeholder: |
+        1. Run `python3 scripts/tutor.py ...`
+        2. Observe ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Skill instructions / workflow routing
+        - Reference or template content
+        - Repository intelligence scripts
+        - Knowledge state / persistence / passport
+        - Retention scheduling
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: YapGPT version or commit
+      placeholder: "0.1.0 or commit hash"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Host agent (if relevant), operating system, Python version, Git/ripgrep availability.
+      placeholder: "OS, Python 3.x, host agent/skill mechanism"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Any fallback behaviour, screenshots, or related notes.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This report does not contain secrets or private vulnerability details.
+          required: true

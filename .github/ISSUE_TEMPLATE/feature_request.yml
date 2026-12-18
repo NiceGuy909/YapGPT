@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest an improvement to the Skill, workflows, templates, scripts, or docs.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        YapGPT is a portable Agent Skill. Proposals should stay host-agnostic, avoid mandatory dependencies, and preserve graceful fallbacks when scripts or persistence are unavailable.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or learning need
+      description: What learner or maintainer problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the behaviour, instruction, template, or script change you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any simpler options, workarounds, or related prior art.
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Design constraints
+      options:
+        - label: The proposal works without scripts or explains an optional enhancement.
+          required: true
+        - label: The proposal does not assume a specific host, model, or vendor.
+          required: true
+        - label: The proposal does not require executing untrusted repository code during discovery.
+          required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
