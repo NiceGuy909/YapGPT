@@ -58,6 +58,8 @@ WORKFLOWS = (
     "contribution-readiness",
     "prerequisite-recovery",
     "revision",
+    "teach",
+    "repo",
 )
 SCOPE_STATUSES = ("draft", "active", "paused", "completed", "abandoned")
 PREFERENCE_KINDS = ("preference", "effectiveness")
@@ -481,6 +483,38 @@ def _validate_passport(data: dict[str, Any], file: str, report: _Report) -> None
         report.error(file, "distinctions", "must be an object")
 
 
+def _validate_curriculum(data: dict[str, Any], file: str, report: _Report) -> None:
+    if data.get("schema") != "curriculum/v1":
+        report.error(file, "schema", "expected curriculum/v1")
+        return
+    for key in ("goal", "timeframe", "depth", "status", "workflow"):
+        _require_str(data, key, file, report)
+    status = data.get("status")
+    if isinstance(status, str) and status not in SCOPE_STATUSES:
+        report.error(file, "status", f"must be one of: {', '.join(SCOPE_STATUSES)}")
+    workflow = data.get("workflow")
+    if isinstance(workflow, str) and workflow not in WORKFLOWS:
+        report.error(file, "workflow", f"must be one of: {', '.join(WORKFLOWS)}")
+    _check_string_list(data.get("phases"), file, "phases", report, allow_empty=True)
+    _check_string_list(data.get("memorise_items"), file, "memorise_items", report, allow_empty=True)
+    _check_string_list(data.get("understand_items"), file, "understand_items", report, allow_empty=True)
+    _check_string_list(data.get("lookup_items"), file, "lookup_items", report, allow_empty=True)
+    _check_string_list(data.get("prefetched_context"), file, "prefetched_context", report, allow_empty=True)
+    _check_string_list(data.get("completion_criteria"), file, "completion_criteria", report, allow_empty=True)
+    _check_string_list(data.get("theory_required"), file, "theory_required", report, allow_empty=True)
+    anti = data.get("anti_tutorial_hell")
+    if anti is not None and not isinstance(anti, dict):
+        report.error(file, "anti_tutorial_hell", "must be an object when present")
+    elif isinstance(anti, dict):
+        for key in ("fading_assistance_steps", "blank_page_tests", "variation_drills", "error_first_exercises"):
+            _check_string_list(anti.get(key), file, f"anti_tutorial_hell.{key}", report, allow_empty=True)
+    next_phase = data.get("next_phase")
+    if next_phase is not None and not isinstance(next_phase, int):
+        report.error(file, "next_phase", "must be an integer when present")
+    if data.get("goal") == "Not set":
+        report.warn(file, "goal", "placeholder goal has not been set")
+
+
 VALIDATORS = {
     "scope-contract/v1": _validate_scope,
     "session-state/v1": _validate_session,
@@ -491,11 +525,13 @@ VALIDATORS = {
     "repository-map/v1": _validate_repository_map,
     "resource-map/v1": _validate_resource_map,
     "learning-passport/v1": _validate_passport,
+    "curriculum/v1": _validate_curriculum,
 }
 REQUIRED_PROJECT = {
     "current/scope.md": "scope-contract/v1",
     "current/dependency-graph.md": "dependency-graph/v1",
     "current/session-state.md": "session-state/v1",
+    "current/curriculum.md": "curriculum/v1",
     "competencies.md": "competency-registry/v1",
 }
 REQUIRED_GLOBAL = {
@@ -618,6 +654,7 @@ def init_workspace(workspace: str | Path, learner_dir: str | Path | None = None)
         ("current/scope.md", "scope-contract.md", None),
         ("current/dependency-graph.md", "dependency-graph.md", None),
         ("current/session-state.md", "session-state.md", None),
+        ("current/curriculum.md", "curriculum.md", None),
         ("competencies.md", "competency-registry.md", None),
         ("retention/cheat-sheet.md", "cheat-sheet.md", None),
         ("retention/memorise-understand-lookup.md", "memorise-understand-lookup.md", None),
@@ -625,7 +662,7 @@ def init_workspace(workspace: str | Path, learner_dir: str | Path | None = None)
         ("resources/resource-map.md", "resource-map.md", None),
     ]
     try:
-        for directory in ("knowledge/concepts", "knowledge/engineering-patterns", "knowledge/repository-notes", "exports", "cache"):
+        for directory in ("context", "knowledge/concepts", "knowledge/engineering-patterns", "knowledge/repository-notes", "exports", "cache"):
             (learning / directory).mkdir(parents=True, exist_ok=True)
     except OSError as exc:
         raise TutorError(f"project learning workspace is not writable at {learning}: {exc}") from exc

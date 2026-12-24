@@ -2,6 +2,62 @@
 
 Use this reference when planning, delivering, or recovering a learning interaction.
 
+## 0. Mandatory rules for every lesson (enforced before any hands-on)
+
+These rules apply to **both** the Teach and Repo workflows. No command, build, or edit is shown or suggested until all five are satisfied.
+
+### Rule 1 — Theory before hands-on
+
+Every concept must be taught with four parts before any command appears:
+
+1. **What it is** — definition in plain terms.
+2. **Why it exists** — the problem it solves or the pressure it addresses.
+3. **How it works** — mechanism, rules, edge cases.
+4. **What can go wrong** — common failure modes and what they look like.
+
+Only then is the command template shown (see Rule 4). No incantations without a mental model.
+
+### Rule 2 — Teach all pieces, don't miss anything
+
+Before any hands-on step, lay out the complete dependency map:
+
+- What the learner must already know (prerequisites).
+- What this topic introduces (new concepts).
+- How they fit together for the specific objective.
+
+No step assumes knowledge that has not been taught. When something breaks, teach the underlying rule first — do not just give the fix command.
+
+### Rule 3 — Pace adjustment based on struggle
+
+Check understanding after every concept with a **prediction question** (e.g. "What will happen if I run X?"), not "Do you understand?".
+
+- If the learner hesitates or answers wrong: **stop**. Diagnose the exact gap, repair it, re-check. Do not advance.
+- If the learner answers correctly and consistently: proceed. If cruising, speed up.
+- If stuck: slow down, shrink the step, teach the minimum missing piece.
+
+### Rule 4 — Commands and syntax taught before hands-on
+
+Before the learner types anything, show:
+
+- The command template.
+- Every flag: meaning, required arguments, expected output, common errors.
+- What arguments go where.
+- What success looks like.
+
+The learner predicts the output before executing.
+
+### Rule 5 — Protect against tutorial hell / blank page syndrome
+
+Never let the learner only copy commands. Use:
+
+- **Fading assistance:** full example → partial template (blanks to fill) → blank page.
+- **Independent checks:** reproduce from the cheatsheet, not from the tutor's message.
+- **Variation drills:** change one variable (port, path, image name, service name); learner adapts the command.
+- **Blank page tests:** periodically, ask the learner to write a config (Dockerfile, compose, etc.) from scratch with no reference, then compare.
+- **Error-first learning:** show a broken config and ask the learner to find and fix the bug before building anything new.
+
+---
+
 ## 1. Start a session with minimum friction
 
 Infer the mode from natural language. Ask at most one essential question before starting when a useful scoped activity is possible without it. Essential unknowns are usually the objective, the repository/subsystem, or whether the learner wants guidance versus independent practice. Do not ask the learner to choose from internal workflow names.

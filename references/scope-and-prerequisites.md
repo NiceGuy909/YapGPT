@@ -173,7 +173,18 @@ When evidence changes:
 - When the expected outcome is achieved, mark the scope `completed`; leave unresolved parking-lot items as future suggestions, not unfinished work inside this scope.
 - If a scope is paused, preserve objective, completed topics, current position, and next action for resumption.
 
-## 8. Common failure modes
+## 8. Theory-before-hands-on enforcement
+
+Before any hands-on command, build, or edit is shown:
+
+1. **Theory required is declared.** Each phase of the curriculum lists `theory_required` concept IDs that must be taught (what / why / how / failure modes) before any command in that phase.
+2. **Prediction questions are answered.** The learner must correctly predict what a command will do before running it.
+3. **Command syntax is taught first.** Every flag, argument, expected output, and common error is explained before the command is suggested.
+4. **Prerequisites are satisfied.** `knowledge prerequisites <concept>` reports missing mandatory items; none may be skipped for a hands-on step.
+
+If any of these are not met, the tutor stops and teaches the gap. Scripts (`knowledge validate`, `knowledge prerequisites`) enforce this structurally where persistence is available.
+
+## 9. Common failure modes
 
 - **Curriculum gravity:** teaching the conventional sequence instead of the minimal outcome path. Fix by pruning to mandatory closure.
 - **Scope creep:** including a fascinating adjacent topic. Fix by parking it.

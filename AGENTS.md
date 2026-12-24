@@ -61,3 +61,11 @@ See `docs/scripts.md` for the full CLI reference.
 - Curriculum is agent-readable Markdown; learner confirms before teaching begins
 - Cheatsheet auto-generated for memorization/fluency items
 - Repository context prefetched so user↔tutor turns stay fast
+
+## Five mandatory rules (enforced before any hands-on)
+
+1. **Theory before hands-on** — what / why / how / failure modes before any command.
+2. **Teach all pieces** — complete dependency map before any step; no untaught assumptions.
+3. **Pace adjustment** — prediction questions after every concept; stop and repair on wrong/hesitant.
+4. **Commands taught first** — template, every flag, expected output, common errors before typing.
+5. **Anti-tutorial-hell** — fading assistance, independent checks, variation drills, blank page tests, error-first learning.

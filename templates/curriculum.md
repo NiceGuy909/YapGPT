@@ -17,7 +17,14 @@ Agent-readable curriculum for the current learning objective. Written once after
   "prefetched_context": [],
   "completion_criteria": [],
   "next_phase": 0,
-  "updated_at": "1970-01-01"
+  "updated_at": "1970-01-01",
+  "theory_required": [],
+  "anti_tutorial_hell": {
+    "fading_assistance_steps": [],
+    "blank_page_tests": [],
+    "variation_drills": [],
+    "error_first_exercises": []
+  }
 }
 ```
 
@@ -33,9 +40,15 @@ Agent-readable curriculum for the current learning objective. Written once after
 
 surface | standard | deep
 
+## Theory required before any hands-on command
+
+The following concepts must be taught (what / why / how / failure modes) before the learner runs any terminal or build command. Do not show commands until these are understood.
+
+- <concept id> — <one-line definition> — <failure mode if misunderstood>
+
 ## Phases (in order)
 
-Each phase has: topic, objective, evidence criterion (what independent demonstration looks like), estimated time, and whether it is mandatory.
+Each phase has: topic, objective, evidence criterion (what independent demonstration looks like), estimated time, whether it is mandatory, theory_required concepts, prediction_questions, command_syntax, and anti_tutorial_hell steps.
 
 ### Phase 1: <topic>
 
@@ -43,7 +56,14 @@ Each phase has: topic, objective, evidence criterion (what independent demonstra
 - **Evidence:** <independent demonstration criterion>
 - **Estimated time:** <e.g. "30 min">
 - **Mandatory:** yes/no
+- **Theory required:** <concept ids that must be taught before this phase's commands>
+- **Prediction questions:** <questions the learner must answer correctly before running commands>
+- **Command syntax:** <command templates with every flag, argument, expected output, and common errors>
 - **Context to prefetch:** <files, docs, examples needed>
+- **Fading assistance:** <full example → partial template → blank page progression>
+- **Blank page test:** <task the learner must complete from scratch without reference>
+- **Variation drill:** <change one variable; learner adapts the command>
+- **Error-first exercise:** <broken config the learner finds and fixes before building anything new>
 
 ### Phase 2: <topic>
 

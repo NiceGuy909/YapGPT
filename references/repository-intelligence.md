@@ -90,6 +90,15 @@ When a script is unavailable, use the host's read/search tools with the same pro
 
 ### Phase D — Practice
 
+Before any command is suggested (build, test, run, git, etc.), the tutor must teach the command syntax per Rule 4 in `teaching-engine.md`:
+
+- The command template.
+- Every flag: meaning, required arguments, expected output, common errors.
+- What arguments go where.
+- What success looks like.
+
+The learner predicts the output before executing.
+
 Ask the learner to do meaningful work grounded in real code:
 
 - Trace an execution path for a given input.

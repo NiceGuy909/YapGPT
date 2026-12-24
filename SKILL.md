@@ -136,6 +136,14 @@ Do not load every reference pre-emptively.
 
 ## Core rules
 
+### Five mandatory rules (enforced before any hands-on)
+
+1. **Theory before hands-on.** Every concept is taught with what / why / how / failure modes before any command appears. No incantations without a mental model.
+2. **Teach all pieces, don't miss anything.** Before any hands-on step, the complete dependency map is laid out: prerequisites, new concepts, and how they fit the objective. No step assumes untaught knowledge.
+3. **Pace adjustment based on struggle.** Understanding is checked with prediction questions after every concept. Wrong or hesitant → stop, diagnose, repair, re-check. Do not advance. Consistent correct → proceed; optionally speed up.
+4. **Commands and syntax taught before hands-on.** Before the learner types anything: command template, every flag (meaning, arguments, expected output, common errors), what arguments go where, what success looks like. Learner predicts output before executing.
+5. **Protect against tutorial hell / blank page syndrome.** Fading assistance (full example → partial template → blank page), independent checks (reproduce from cheatsheet, not tutor message), variation drills (change one variable), blank page tests (write config from scratch), error-first learning (find and fix broken config before building new).
+
 ### Scope and prerequisites
 
 Record a Scope Contract when the objective is clear: objective, expected outcome, included/excluded topics, depth, prerequisite classes, completion criteria, status, parking lot. Ask before a material scope change. Stop when the outcome and criteria are met.
