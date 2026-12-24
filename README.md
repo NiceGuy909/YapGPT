@@ -1,43 +1,56 @@
-# YapGPT
+# YapGPT — Adaptive Learning Tutor Skill
 
-YapGPT is an open-source, host-agnostic **Agent Skill** named `adaptive-learning-tutor`. It turns a compatible host agent into an adaptive, interactive, hands-on technical tutor for subjects, repositories, and open-source contribution workflows.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
+[![Standard Library Only](https://img.shields.io/badge/stdlib-only-green.svg)](scripts/tutor.py)
 
-It is deliberately not an app, a standalone agent, a model, a frontend, or a host plugin. The Skill is a concise instruction file, selectively loaded references, Markdown templates, and an optional Python standard-library toolkit for deterministic tasks. If a host can read instructions and persist Markdown, it can use the core Skill; scripts, Git, ripgrep, and file tools only enhance it when available.
+YapGPT is a host-agnostic Agent Skill named `adaptive-learning-tutor` that turns a compatible AI coding agent into an adaptive, interactive, hands-on technical tutor. It teaches technical subjects, walks learners through unfamiliar repositories, and prepares developers to make open-source contributions — all through evidence-based practice rather than passive lecture.
+
+It is deliberately not an app, a standalone agent, a model, or a host plugin. The Skill is a portable instruction file (`SKILL.md`) with selectively loaded references, Markdown templates, and an optional Python standard-library toolkit. If a host can read instructions and persist Markdown, it can use the core Skill.
 
 ## What it does
 
-The Skill infers one of six workflows from natural language:
+The Skill infers a workflow from natural language and runs a scoped teaching loop:
 
 | Learner asks | Workflow | Outcome |
-| --- | --- | --- |
-| "Teach me X" | Interactive Learning | Scoped, active teaching loop with practice and evidence |
+|---|---|---|
+| "Teach me X" | Interactive Learning | Scoped teaching with practice and evidence |
 | "How does this repository work?" | Repository Case Study | Progressive orientation and subsystem understanding |
-| "Give me practice" | Practice | Guided, assisted, then independent tasks |
+| "Give me practice" | Practice | Guided → assisted → independent tasks |
 | "I want to contribute" | Contribution Readiness | Evidence-based readiness for a specific contribution |
-| "I'm lost" | Prerequisite Recovery | Stop, diagnose the exact gap, teach the minimum, verify, resume |
+| "I'm lost" | Prerequisite Recovery | Stop, diagnose the gap, teach the minimum, verify, resume |
 | "Review this" | Revision | Due items revisited with the least intensive effective method |
 
-Across all workflows it keeps an explicit internal Scope Contract, limits prerequisite teaching to the missing set, distinguishes explanation from independent evidence, avoids repeating material the learner already knows, adapts methods from observed effectiveness, and preserves progress in portable Markdown when the host permits file writes.
+Every workflow keeps an explicit **Scope Contract**, limits prerequisite teaching to the missing set, distinguishes explanation from independent evidence, avoids repeating known material, adapts from observed effectiveness, and preserves progress in portable Markdown.
+
+## Five teaching rules (enforced)
+
+1. **Theory before hands-on** — what / why / how / failure modes before any command.
+2. **Teach all pieces** — complete dependency map before any step; no untaught assumptions.
+3. **Pace adjustment** — prediction questions after every concept; stop and repair on wrong/hesitant answers.
+4. **Commands taught first** — template, every flag, expected output, common errors before typing.
+5. **Anti-tutorial-hell** — fading assistance, independent checks, variation drills, blank page tests, error-first learning.
 
 ## Requirements
 
 - A compatible host agent that can load an Agent Skill (`SKILL.md` plus supporting files). No particular host, model, or vendor is assumed.
 - **Optional:** file read/write access for Markdown persistence in `.learning/` and a global learner directory.
-- **Optional:** Python 3.10 or newer for the deterministic scripts in `scripts/`.
-- **Optional:** Git and ripgrep (`rg`) for faster repository operations. The scripts are standard-library-only and have no third-party dependencies.
+- **Optional:** Python 3.10+ for the deterministic scripts in `scripts/`.
+- **Optional:** Git and ripgrep (`rg`) for faster repository operations. Scripts are standard-library-only with no third-party dependencies.
 
 Without scripts, the Skill still works from the Markdown references and templates. Without file persistence, the host keeps records in conversation and states the limitation.
 
 ## Installation
 
-Clone the repository as `adaptive-learning-tutor` in the skill directory used by your host. For example, with OpenCode on Linux:
+Clone the repository as `adaptive-learning-tutor` in the skill directory used by your host:
 
 ```bash
+# OpenCode on Linux
 mkdir -p ~/.config/opencode/skills
 git clone https://github.com/NiceGuy909/YapGPT.git ~/.config/opencode/skills/adaptive-learning-tutor
 ```
 
-The repository root is the Skill directory. Other hosts may use a different skills location; keep `SKILL.md`, `references/`, `templates/`, and `scripts/` together and consult your host's documentation for where skills are discovered. You can also download a release archive and extract it under the directory name `adaptive-learning-tutor`.
+The repository root is the Skill directory. Keep `SKILL.md`, `references/`, `templates/`, and `scripts/` together. Other hosts may use a different skills location — consult your host's documentation.
 
 Verify the optional toolkit:
 
@@ -45,17 +58,17 @@ Verify the optional toolkit:
 python3 /path/to/adaptive-learning-tutor/scripts/tutor.py --version
 ```
 
-**Setup is automatic** — you do not need to run `knowledge init` or create folders before starting. When you begin a learning conversation, the agent:
+**Setup is automatic** — you do not need to run `knowledge init` before starting. When you begin a learning conversation, the agent:
 
 1. Detects whether a `.learning/` workspace exists; if not, creates it (folders, Markdown templates, global learner files).
 2. Prefetches topic context into `.learning/context/<topic>/` once.
 3. Records state incrementally as you learn.
 
-`knowledge init` and `knowledge validate` remain available if you want to explicitly initialize or check the workspace, but they are optional accelerators, not prerequisites.
+`knowledge init` and `knowledge validate` remain available as optional accelerators, not prerequisites.
 
 ## Quick start
 
-Start a conversation naturally; you do not need to name the workflow or invoke scripts:
+Start a conversation naturally — no need to name the workflow or invoke scripts:
 
 - "Teach me closures in JavaScript and make me solve problems with them."
 - "Help me understand the request pipeline in this repository."
@@ -80,7 +93,7 @@ python3 /path/to/adaptive-learning-tutor/scripts/tutor.py repo map --repo /path/
 python3 /path/to/adaptive-learning-tutor/scripts/tutor.py repo context handle_request --repo /path/to/repo --workspace /path/to/learning-workspace
 ```
 
-By default the CLI prints JSON with a `_meta.budget_chars` limit and an explicit list of any omissions. `--format text` renders a compact readable summary for humans.
+By default the CLI prints JSON with a `_meta.budget_chars` limit and an explicit list of any omissions. `--format text` renders a compact readable summary.
 
 ## Repository layout
 
@@ -107,16 +120,16 @@ By default the CLI prints JSON with a `_meta.budget_chars` limit and an explicit
 
 When the host can write files:
 
-- Project state lives in `<workspace>/.learning/`: Scope Contract, session state, dependency graph, competency registry, repository/concept notes, resource map, revision queue, and exports.
-- Global learner state lives in a separate user-level directory (by default the platform data directory, for example `~/.local/share/adaptive-learning-tutor/learner` on Linux). Override it with `--learner-dir` or `ADAPTIVE_TUTOR_LEARNER_DIR`.
-- `knowledge passport --workspace .` writes `.learning/exports/learning-passport.md`. The passport contains human-readable Markdown and a `learning-passport/v1` JSON block separating explained, guided, independently demonstrated, and uncertain competencies. Another compatible agent can resume from that single file with `knowledge resume --passport <path>`.
+- **Project state** lives in `<workspace>/.learning/`: Scope Contract, session state, dependency graph, competency registry, repository/concept notes, resource map, revision queue, and exports.
+- **Global learner state** lives in a separate user-level directory (default: `~/.local/share/adaptive-learning-tutor/learner` on Linux). Override with `--learner-dir` or `ADAPTIVE_TUTOR_LEARNER_DIR`.
+- **Learning Passport** — `knowledge passport --workspace .` writes `.learning/exports/learning-passport.md`, separating explained, guided, independently demonstrated, and uncertain competencies. Another compatible agent can resume from that single file with `knowledge resume --passport <path>`.
 
 Project and global states are kept separate and merged only for read-oriented summaries. Validation, prerequisite ordering, and scheduling are deterministic; judging understanding remains the agent's responsibility.
 
 ## Optional scripts
 
 | Group | Commands | Purpose |
-| --- | --- | --- |
+|---|---|---|
 | `repo` | `acquire`, `snapshot`, `map`, `search`, `symbols`, `context`, `deps`, `tests`, `git` | Repository acquisition and read-only structural intelligence |
 | `knowledge` | `init`, `validate`, `index`, `prerequisites`, `resume`, `passport` | Markdown workspace initialization, validation, indexing, ordering, recovery, export |
 | `retention` | `schedule` | Deterministic revision scheduling from recorded evidence states |
@@ -131,13 +144,13 @@ The scripts never execute repository code, project scripts, tests, builds, or pa
 python3 -m unittest discover -s tests -v
 ```
 
-The suite uses only the Python standard library and covers Skill metadata and progressive disclosure, scope/graph validation, prerequisite recovery, evidence and retention logic, repository intelligence and budgets, caching and invalidation, safety boundaries, and portability.
+The suite uses only the Python standard library and covers Skill metadata, scope/graph validation, prerequisite recovery, evidence and retention logic, repository intelligence and budgets, caching and invalidation, safety boundaries, and portability.
 
 ## Performance
 
-Character budgets are enforced on actual compact JSON output (UTF-8 bytes, which equal characters for the ASCII-dominant output; multibyte characters are counted by encoded size in the budget check). `_meta.estimated_tokens_approx` is only `output characters / 4`; it is **not** a tokenizer measurement or a claim of measured token savings.
+Character budgets are enforced on actual compact JSON output (UTF-8 bytes). `_meta.estimated_tokens_approx` is only `output characters / 4`; it is **not** a tokenizer measurement or a claim of measured token savings.
 
-A local illustrative benchmark on this repository compared targeted `repo context` output with reading the full source file containing the target symbol: `export_passport` produced 1,218 characters versus 74,755 for `scripts/tutorlib/knowledge.py` (98.4% fewer characters), and `extract_symbols` produced 1,900 characters versus 76,551 for `scripts/tutorlib/repo.py` (97.5% fewer). `schedule_competencies` produced 5,486 characters versus 8,492 for `scripts/tutorlib/retention.py` (35.4% fewer) because its many references were relevant. A cold no-cache context call took roughly 136–137 ms; warm calls took roughly 103–119 ms on the test machine. See [`docs/performance.md`](docs/performance.md) for methodology and caveats.
+A local illustrative benchmark compared targeted `repo context` output with reading the full source file containing the target symbol: `export_passport` produced 1,218 characters versus 74,755 for `scripts/tutorlib/knowledge.py` (98.4% fewer characters), and `extract_symbols` produced 1,900 characters versus 76,551 for `scripts/tutorlib/repo.py` (97.5% fewer). A cold no-cache context call took roughly 136–137 ms; warm calls took roughly 103–119 ms on the test machine. See [`docs/performance.md`](docs/performance.md) for methodology and caveats.
 
 ## Safety and limitations
 
@@ -160,7 +173,14 @@ A local illustrative benchmark on this repository compared targeted `repo contex
 
 ## Contributing
 
-Contributions are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) before opening an issue or pull request. Report security concerns as described in [`SECURITY.md`](SECURITY.md).
+Contributions are welcome — bug reports, feature ideas, documentation improvements, and pull requests all help make YapGPT better for everyone.
+
+1. Fork the repository and create a feature branch from `main`.
+2. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+3. Make your changes, add or update tests, and run the test suite.
+4. Submit a pull request with a clear description of the problem and your solution.
+
+Report security concerns as described in [`SECURITY.md`](SECURITY.md).
 
 ## License
 
