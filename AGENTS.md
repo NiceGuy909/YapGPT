@@ -42,12 +42,14 @@ git clone https://github.com/NiceGuy909/YapGPT.git ~/.config/opencode/skills/ada
 
 Then invoke `/yap` in your agent. Other agents: place the `SKILL.md` and supporting files where your agent discovers skills, and add a `/yap` command pointing at `SKILL.md`.
 
+**Setup is automatic** — the agent creates the `.learning/` workspace and global learner files on the first learning turn. You do not need to run `knowledge init` before starting; it remains available as an optional accelerator if you want to explicitly initialize or validate.
+
 ## Optional toolkit
 
 Python 3.10+ scripts (standard library only):
 
 ```bash
-python3 scripts/tutor.py knowledge init --workspace .
+python3 scripts/tutor.py knowledge validate --workspace .
 python3 scripts/tutor.py repo snapshot --repo /path/to/repo --workspace /path/to/learning-workspace
 python3 scripts/tutor.py retention schedule --workspace .
 ```

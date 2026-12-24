@@ -45,6 +45,14 @@ Verify the optional toolkit:
 python3 /path/to/adaptive-learning-tutor/scripts/tutor.py --version
 ```
 
+**Setup is automatic** — you do not need to run `knowledge init` or create folders before starting. When you begin a learning conversation, the agent:
+
+1. Detects whether a `.learning/` workspace exists; if not, creates it (folders, Markdown templates, global learner files).
+2. Prefetches topic context into `.learning/context/<topic>/` once.
+3. Records state incrementally as you learn.
+
+`knowledge init` and `knowledge validate` remain available if you want to explicitly initialize or check the workspace, but they are optional accelerators, not prerequisites.
+
 ## Quick start
 
 Start a conversation naturally; you do not need to name the workflow or invoke scripts:
@@ -56,13 +64,13 @@ Start a conversation naturally; you do not need to name the workflow or invoke s
 - "Give me practice questions for what I learned yesterday."
 - "Review the concepts I'm likely to forget."
 
-When scripts are available, the host agent uses them to initialize records, validate state, order prerequisites, schedule revision, and inspect repositories:
+When scripts are available, the agent uses them to validate state, order prerequisites, schedule revision, and inspect repositories:
 
 ```bash
 # In the project or learning workspace
-python3 /path/to/adaptive-learning-tutor/scripts/tutor.py knowledge init --workspace .
 python3 /path/to/adaptive-learning-tutor/scripts/tutor.py knowledge validate --workspace .
 python3 /path/to/adaptive-learning-tutor/scripts/tutor.py knowledge resume --workspace .
+python3 /path/to/adaptive-learning-tutor/scripts/tutor.py retention schedule --workspace .
 ```
 
 ```bash

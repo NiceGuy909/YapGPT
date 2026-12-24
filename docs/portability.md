@@ -47,10 +47,12 @@ Example layout for OpenCode on Linux:
 
 For other hosts, use their documented skill/instruction directory and loading conventions. Some hosts support symlinking the clone into their skills directory; others copy or import `SKILL.md` bundles. No host-specific plugin, database, server, or package install is required. If a host only loads a single `SKILL.md`, the primary instructions still define the complete method; references, templates, and scripts remain useful when readable from the Skill directory or when paths are adjusted for the host's layout.
 
+**Setup is automatic** — the agent creates `.learning/` and global learner files on the first learning turn. `knowledge init` is optional and available if you want to explicitly initialize or validate the workspace, but it is not a prerequisite for starting.
+
 Scripts locate templates relative to their own file (`scripts/tutorlib/knowledge.py` → `../../templates`), so they can be run from any working directory:
 
 ```bash
-python3 /path/to/adaptive-learning-tutor/scripts/tutor.py knowledge init --workspace /path/to/project
+python3 /path/to/adaptive-learning-tutor/scripts/tutor.py knowledge validate --workspace /path/to/project
 ```
 
 ## Persistence portability
