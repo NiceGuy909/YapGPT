@@ -8,28 +8,23 @@ YapGPT is a host-agnostic Agent Skill named `adaptive-learning-tutor` that turns
 
 It is deliberately not an app, a standalone agent, a model, or a host plugin. The Skill is a portable instruction file (`SKILL.md`) with selectively loaded references, Markdown templates, and an optional Python standard-library toolkit. If a host can read instructions and persist Markdown, it can use the core Skill.
 
-## What it does
+## Three workflows
 
-The Skill infers a workflow from natural language and runs a scoped teaching loop:
-
-| Learner asks | Workflow | Outcome |
+| Learner asks | Workflow | What happens |
 |---|---|---|
-| "Teach me X" | Interactive Learning | Scoped teaching with practice and evidence |
-| "How does this repository work?" | Repository Case Study | Progressive orientation and subsystem understanding |
-| "Give me practice" | Practice | Guided → assisted → independent tasks |
-| "I want to contribute" | Contribution Readiness | Evidence-based readiness for a specific contribution |
-| "I'm lost" | Prerequisite Recovery | Stop, diagnose the gap, teach the minimum, verify, resume |
-| "Review this" | Revision | Due items revisited with the least intensive effective method |
+| "Teach me X" | Teach | Socratic intake (why, goal, timeframe, depth), curriculum written to Markdown, context prefetched, then hands-on loop |
+| "How does this repository work?" / "I want to contribute" | Repo | Reconnaissance (snapshot/map), then 80/20 curriculum of architecture, structure, design patterns, and technologies as a tree/DAG |
+| "I'm lost" / stuck | Lost | Stop advancing, diagnose the exact gap, teach the minimum, verify, resume |
 
-Every workflow keeps an explicit **Scope Contract**, limits prerequisite teaching to the missing set, distinguishes explanation from independent evidence, avoids repeating known material, adapts from observed effectiveness, and preserves progress in portable Markdown.
+If the user says "I'm lost", "I don't get it", or shows repeated failure on the same step, the tutor routes implicitly to the `lost` workflow.
 
-## Five teaching rules (enforced)
+## Five mandatory rules (enforced before any hands-on)
 
-1. **Theory before hands-on** — what / why / how / failure modes before any command.
+1. **Theory before hands-on** — what / why / how / failure modes before any command appears.
 2. **Teach all pieces** — complete dependency map before any step; no untaught assumptions.
-3. **Pace adjustment** — prediction questions after every concept; stop and repair on wrong/hesitant answers.
-4. **Commands taught first** — template, every flag, expected output, common errors before typing.
-5. **Anti-tutorial-hell** — fading assistance, independent checks, variation drills, blank page tests, error-first learning.
+3. **Pace adjustment** — prediction questions after every concept; stop and repair on wrong/hesitant answers; proceed when consistently correct.
+4. **Commands taught first** — command template, every flag (meaning, arguments, expected output, common errors), learner predicts output before executing.
+5. **Anti-tutorial-hell** — fading assistance (full example → partial template → blank page), independent checks, variation drills, blank page tests, error-first learning.
 
 ## Requirements
 
@@ -120,7 +115,7 @@ By default the CLI prints JSON with a `_meta.budget_chars` limit and an explicit
 
 When the host can write files:
 
-- **Project state** lives in `<workspace>/.learning/`: Scope Contract, session state, dependency graph, competency registry, repository/concept notes, resource map, revision queue, and exports.
+- **Project state** lives in `<workspace>/.learning/`: Scope Contract (`current/scope.md`), session state (`current/session-state.md`), dependency graph (`current/dependency-graph.md`), curriculum (`current/curriculum.md`), competency registry (`competencies.md`), repository/concept notes (`knowledge/`), resource map (`resources/resource-map.md`), revision queue (`retention/revision-queue.md`), and exports (`exports/`).
 - **Global learner state** lives in a separate user-level directory (default: `~/.local/share/adaptive-learning-tutor/learner` on Linux). Override with `--learner-dir` or `ADAPTIVE_TUTOR_LEARNER_DIR`.
 - **Learning Passport** — `knowledge passport --workspace .` writes `.learning/exports/learning-passport.md`, separating explained, guided, independently demonstrated, and uncertain competencies. Another compatible agent can resume from that single file with `knowledge resume --passport <path>`.
 
@@ -168,7 +163,7 @@ A local illustrative benchmark compared targeted `repo context` output with read
 - [`docs/architecture.md`](docs/architecture.md) — Skill structure, data flow, module boundaries
 - [`docs/portability.md`](docs/portability.md) — Host requirements, fallbacks, installation patterns
 - [`docs/performance.md`](docs/performance.md) — Benchmark method, observed numbers, limitations
-- [`docs/examples.md`](docs/examples.md) — Examples across the six workflows
+- [`docs/examples.md`](docs/examples.md) — Examples across the three workflows
 - [`CHANGELOG.md`](CHANGELOG.md) — Release history
 
 ## Contributing
